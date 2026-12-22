@@ -518,6 +518,12 @@ public abstract class AbstractCompanionHandEntity extends AbstractHandEntity {
   }
 
   @Override
+  public boolean isPersistenceRequired() {
+    // Mixins on Mob may call this during super() before handState is assigned, see Easy NPC #862.
+    return super.isPersistenceRequired() && (this.handState == null || this.isCompanion());
+  }
+
+  @Override
   public boolean requiresCustomPersistence() {
     return super.requiresCustomPersistence() || this.handState.lifecycle() != HandLifecycle.WILD;
   }
