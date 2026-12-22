@@ -199,10 +199,15 @@ public class WildHandGameTests extends HandGameTests {
   }
 
   public void testRottenHandDespawnsWhenFarAway(GameTestHelper helper) {
+    AbstractHandEntity rottenHand =
+        spawnWildHand(helper, RottenHandEntity.ENTITY_ID, TEST_POSITION);
     helper.assertTrue(
-        spawnWildHand(helper, RottenHandEntity.ENTITY_ID, TEST_POSITION)
-            .removeWhenFarAway(DESPAWN_DISTANCE),
+        !rottenHand.isPersistenceRequired()
+            && !rottenHand.requiresCustomPersistence()
+            && rottenHand.removeWhenFarAway(DESPAWN_DISTANCE),
         Component.literal("Rotten hand would never despawn"));
+    helper.assertFalse(
+        rottenHand.isPersistentNPC(), Component.literal("Easy NPC stores the wild rotten hand"));
     helper.succeed();
   }
 

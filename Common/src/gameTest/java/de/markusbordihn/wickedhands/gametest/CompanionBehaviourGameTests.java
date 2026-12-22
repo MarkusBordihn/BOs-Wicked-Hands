@@ -147,7 +147,7 @@ public class CompanionBehaviourGameTests extends HandGameTests {
                       || companion.hasObjective(ObjectiveType.ATTACK_ANIMAL),
                   Component.literal("Reloaded companion hunts players or animals"));
               helper.assertTrue(
-                  companion.requiresCustomPersistence(),
+                  companion.requiresCustomPersistence() && companion.isPersistenceRequired(),
                   Component.literal("Reloaded companion can despawn"));
             })
         .thenSucceed();
