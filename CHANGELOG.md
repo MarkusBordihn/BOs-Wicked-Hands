@@ -12,6 +12,7 @@ the [GitHub History][history] instead.
 - Fixed a lifeless hand being destroyed while its ritual is running.
 - Fixed a failed revival removing the lifeless hand or waking a second copy of the companion.
 - Fixed wild hands never despawning and piling up in the world.
+- Changed the required versions to Easy NPC 7.24.0 and Easy Model Entities 2.7.0.
 - Added wounded companion hands retreating from combat until they are healed to half health.
 - Added a look of its own to the ritual of every hand, from snowflakes to witch sparkles.
 
