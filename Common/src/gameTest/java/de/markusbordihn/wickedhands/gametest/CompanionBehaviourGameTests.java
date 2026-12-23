@@ -178,7 +178,8 @@ public class CompanionBehaviourGameTests extends HandGameTests {
         .thenExecute(
             () -> {
               attacker.get().discard();
-              victim.set(spawnMobWithoutAi(helper, EntityType.PIG, MONSTER_POSITION));
+              victim.set(
+                  spawnMobWithoutAi(helper, EntityType.PIG, BESIDE_RITUAL_POSITION.east()));
               owner.setLastHurtMob(victim.get());
             })
         .thenWaitUntil(
