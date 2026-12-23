@@ -32,14 +32,14 @@ side = "BOTH"
 [[dependencies.wicked_hands]]
 modId = "easy_npc"
 mandatory = true
-versionRange = "[7.17.1,)"
+versionRange = "[7.24.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.wicked_hands]]
 modId = "easy_model_entities"
 mandatory = true
-versionRange = "[2.6.0,)"
+versionRange = "[2.7.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
