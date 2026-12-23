@@ -148,7 +148,7 @@ public class CompanionBehaviourGameTests extends HandGameTests {
                       || companion.hasObjective(ObjectiveType.ATTACK_ANIMAL),
                   Component.literal("Reloaded companion hunts players or animals"));
               helper.assertTrue(
-                  companion.requiresCustomPersistence(),
+                  companion.requiresCustomPersistence() && companion.isPersistenceRequired(),
                   Component.literal("Reloaded companion can despawn"));
             })
         .thenSucceed();
@@ -179,7 +179,8 @@ public class CompanionBehaviourGameTests extends HandGameTests {
         .thenExecute(
             () -> {
               attacker.get().discard();
-              victim.set(spawnMobWithoutAi(helper, EntityTypes.PIG, MONSTER_POSITION));
+              victim.set(
+                  spawnMobWithoutAi(helper, EntityTypes.PIG, BESIDE_RITUAL_POSITION.east()));
               owner.setLastHurtMob(victim.get());
             })
         .thenWaitUntil(

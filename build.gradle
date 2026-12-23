@@ -29,7 +29,7 @@ if (clientTestToolkitAvailable) {
   apply plugin: 'de.markusbordihn.clientruntimeinterfacetoolkit.client-test'
 }
 
-def ghostRefScript = file(findProperty('ghostRefIndex') ?: '')
+def ghostRefScript = file("${findProperty('ghostRefIndex')}/gradle/ghost-ref-minecraft-${minecraft_version}.gradle")
 if (ghostRefScript.exists()) apply from: ghostRefScript
 
 tasks.register('allGameTests') {
@@ -164,7 +164,8 @@ subprojects {
   }
 
   tasks.register('wrapper', Wrapper) {
-    gradleVersion = '9.8.0'
+    gradleVersion = '9.8.2'
+    distributionSha256Sum = '21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607'
     distributionType = Wrapper.DistributionType.BIN
   }
 
